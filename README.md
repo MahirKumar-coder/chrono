@@ -4,7 +4,10 @@ A full-stack task and time tracking app. Users can create and manage tasks, run 
 
 ## Demo
 
-**Live demo:** Not deployed yet.
+**Live demo:** [https://chrono-cyan-three.vercel.app](https://chrono-cyan-three.vercel.app)
+
+**Backend API:** [https://chrono-qrxe.onrender.com](https://chrono-qrxe.onrender.com)  
+**Health check:** [https://chrono-qrxe.onrender.com/api/health](https://chrono-qrxe.onrender.com/api/health)
 
 There is no seeded demo account. Create an account through the sign-up screen when running the app.
 
@@ -106,10 +109,8 @@ All task, summary, and timer endpoints require the authenticated HTTP-only sessi
 
 ## Deployment
 
-The app is not currently deployed, so a live URL and test credentials are not available. To deploy, host the frontend and backend separately (for example, Vercel and Render), provision MongoDB Atlas, and configure:
+The frontend is deployed on Vercel and the backend API is deployed on Render. The Vercel rewrite in `client/vercel.json` proxies `/api/*` requests to the Render service, keeping browser API requests on the frontend origin.
 
-- Backend: `MONGO_URI`, a strong `JWT_SECRET`, `NODE_ENV=production`, and `CLIENT_URL` set to the deployed frontend origin.
-- Frontend: `VITE_API_URL` set to the deployed backend origin.
-- Optional AI: `GROQ_API_KEY` on the backend only.
+For redeployments, configure the Render service with `MONGO_URI`, a strong `JWT_SECRET`, `NODE_ENV=production`, and `CLIENT_URL=https://chrono-cyan-three.vercel.app`. Keep `GROQ_API_KEY` on the backend only if AI task enhancement is enabled.
 
-Use HTTPS in production; the session cookie is secure and cross-site in production. Never commit `.env` files or production secrets.
+The API uses HTTPS and secure HTTP-only session cookies in production. Never commit `.env` files or production secrets.
