@@ -9,7 +9,10 @@ A full-stack task and time tracking app. Users can create and manage tasks, run 
 **Backend API:** [https://chrono-qrxe.onrender.com](https://chrono-qrxe.onrender.com)  
 **Health check:** [https://chrono-qrxe.onrender.com/api/health](https://chrono-qrxe.onrender.com/api/health)
 
-There is no seeded demo account. Create an account through the sign-up screen when running the app.
+**Test account:**
+
+- **Email:** `demo@demo.com`
+- **Password:** `123456789`
 
 ## Tech stack
 
